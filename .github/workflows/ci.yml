@@ -1,0 +1,15 @@
+name: ci
+on:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  ci:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: lab marker check (p1d5 fails fast while p1/FAIL-*.txt exists)
+        run: |
+          if ls p1/FAIL-*.txt 2>/dev/null; then echo "marker present -> fail"; exit 1; fi
+      - name: slow lab check (holds the PR in the queue)
+        run: sleep 150 && echo ok
